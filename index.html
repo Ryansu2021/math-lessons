@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中數學 · 有旁白的互動課程 · 總入口</title>
+<meta name="description" content="國中七、八、九年級數學：有旁白、動畫與隨堂練習的互動課程，依冊、依節選讀。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b27'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='48' fill='%23f0b45a'%3E∞%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --page: #e9e5d8; --board: #fbfaf5; --edge: #d8d2c0; --chalk: #1d1d1f; --dim: #6a6a6e; --faint: #a39b8a;
+  --g7: #6b46c1; --g8: #1f6fc5; --g9: #2f8a4a; --task: #d4840a;
+  --book: "Iowan Old Style", "Palatino", "Songti TC", serif;
+  --ui: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--page); }
+body { margin: 0; font-family: var(--ui); color: var(--chalk); line-height: 1.6;
+  background: radial-gradient(1200px 600px at 20% -10%, #f6f3ea, transparent 70%), var(--page); min-height: 100vh; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 56px 28px 80px; }
+header { position: relative; margin-bottom: 40px; }
+.chalk { position: absolute; inset: -20px 0 auto; height: 200px; pointer-events: none; font-family: var(--book); font-style: italic; color: var(--faint); opacity: .55; }
+.chalk span { position: absolute; font-size: 20px; white-space: nowrap; }
+h1 { position: relative; margin: 0; font: 600 clamp(34px, 5vw, 54px)/1.15 var(--ui); letter-spacing: .02em; }
+.kicker { position: relative; margin: 6px 0 0; font-size: 20px; color: var(--task); font-weight: 600; }
+.lede { position: relative; margin: 14px 0 0; max-width: 640px; color: var(--dim); font-size: 17px; }
+.stats { position: relative; display: flex; gap: 28px; flex-wrap: wrap; margin-top: 22px; }
+.stats div { font-size: 14px; color: var(--dim); }
+.stats b { display: block; font: 600 30px/1.1 var(--book); color: var(--chalk); }
+.grade { margin-top: 44px; }
+.grade > h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; font-size: 26px; }
+.grade > h2 small { font-size: 15px; font-weight: 500; color: var(--dim); }
+.grade > h2::before { content: ""; width: 6px; height: 26px; border-radius: 3px; background: var(--c); align-self: center; }
+.books { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+.book { position: relative; display: flex; flex-direction: column; background: var(--board); border: 1px solid var(--edge); border-radius: 16px;
+  padding: 22px 24px 18px; box-shadow: 0 1px 0 rgba(60, 50, 30, .04), 0 8px 24px -16px rgba(60, 50, 30, .25); }
+.book.soon { opacity: .55; }
+.book .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.book h3 { margin: 0; font-size: 22px; }
+.tag { font-size: 13px; font-weight: 600; color: #fff; background: var(--c); border-radius: 999px; padding: 2px 11px; white-space: nowrap; }
+.book.soon .tag { background: var(--faint); }
+.meta { margin: 4px 0 12px; font-size: 14px; color: var(--dim); }
+.units { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.units li { font-size: 14px; }
+.units li b { color: var(--c); font-weight: 600; }
+.units li span { display: block; color: var(--dim); font-size: 13px; line-height: 1.5; }
+.go { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; font-weight: 600; font-size: 16px;
+  color: #fff; background: var(--c); border-radius: 12px; padding: 11px 16px; transition: transform .15s, filter .15s; }
+.go:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.go:focus-visible { outline: 3px solid var(--task); outline-offset: 3px; }
+.how { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.how div { background: rgba(255, 255, 255, .5); border: 1px dashed var(--edge); border-radius: 14px; padding: 16px 18px; font-size: 14px; color: var(--dim); }
+.how b { display: block; color: var(--chalk); font-size: 15px; margin-bottom: 4px; }
+kbd { font: 600 12px var(--ui); background: #fff; border: 1px solid var(--edge); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; color: var(--chalk); }
+footer { margin-top: 48px; font-size: 13px; color: var(--faint); }
+footer a { color: var(--dim); }
+@media (max-width: 560px) { .wrap { padding: 36px 16px 60px; } .books { grid-template-columns: 1fr; } .chalk { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="chalk" aria-hidden="true">
+      <span style="right:4%;top:6px">a² + b² = c²</span>
+      <span style="right:22%;top:70px">2x + y = 8</span>
+      <span style="right:6%;top:132px">−2 &lt; x ≤ 3</span>
+    </div>
+    <h1>國中數學 互動課程</h1>
+    <p class="kicker">有旁白 · 有動畫 · 有隨堂練習</p>
+    <p class="lede">選一冊、選一節，跟著旁白看式子與圖形一步一步變化，再在畫面上作答。答對或按「顯示答案」後，會寫出完整解法。</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <main id="grades"></main>
+
+  <section class="how" aria-label="使用方式">
+    <div><b>建議裝置</b>電腦或平板橫放觀看；手機也能看，但字比較小。</div>
+    <div><b>播放控制</b><kbd>空白</kbd> 播放／暫停，<kbd>←</kbd> <kbd>→</kbd> 切換段落，<kbd>C</kbd> 開關字幕，<kbd>&lt;</kbd> <kbd>&gt;</kbd> 調整速度。</div>
+    <div><b>進度</b>每一冊會記住看到哪裡、哪些節已完成，存在這台裝置的瀏覽器裡。</div>
+  </section>
+
+  <footer>例題與旁白依 108 課綱自編，不含教科書內容。播放引擎：<a href="https://github.com/DozenTwelve/Papermorph">Papermorph</a>（MIT）。旁白：Microsoft Edge 語音。</footer>
+</div>
+
+<script>
+'use strict';
+// One entry per volume. Add a volume (or move it out of "soon") when its book is published.
+const BASE = 'https://ryansu2021.github.io/';
+const GRADES = [
+  { n: 7, name: '七年級', c: 'var(--g7)', books: [
+    { vol: '七上', idx: '第一冊', repo: 'math7a-lessons', sections: 11, units: [
+      ['整數的運算', '負數與數線、整數的加減、乘除與四則運算、指數記法與科學記號'],
+      ['因數分解與分數運算', '質因數分解、最大公因數與最小公倍數、分數的四則運算、指數律'],
+      ['一元一次方程式', '代數式的化簡、一元一次方程式、應用問題'] ] },
+    { vol: '七下', idx: '第二冊', repo: 'math7b-lessons', sections: 11, units: [
+      ['二元一次聯立方程式', '二元一次方程式、解聯立方程式、應用問題'],
+      ['直角坐標與圖形', '直角坐標平面、二元一次方程式的圖形'],
+      ['比與比例式', '比例式、正比與反比'],
+      ['一元一次不等式', '認識與解一元一次不等式'],
+      ['統計與幾何', '統計圖表與資料分析；垂直、線對稱與三視圖'] ] } ] },
+  { n: 8, name: '八年級', c: 'var(--g8)', books: [
+    { vol: '八上', idx: '第三冊', repo: 'math8a-lessons', sections: 12, units: [
+      ['乘法公式與多項式', '乘法公式、多項式的加減與乘除'],
+      ['平方根與畢氏定理', '平方根與近似值、根式的運算、畢氏定理'],
+      ['因式分解', '提公因式與乘法公式、十字交乘法'],
+      ['一元二次方程式', '因式分解法、配方法與公式解、應用問題'],
+      ['統計資料處理', '累積次數、相對次數與累積相對次數'] ] },
+    { vol: '八下', idx: '第四冊', repo: 'math8b-lessons', sections: 12, units: [
+      ['數列與級數', '等差數列、等差級數、等比數列'],
+      ['線型函數及其圖形', '函數與函數圖形'],
+      ['三角形的基本性質', '內角與外角、尺規作圖、全等性質、中垂線與角平分線、邊角關係'],
+      ['平行與四邊形', '平行、平行四邊形、特殊四邊形'] ] } ] },
+  { n: 9, name: '九年級', c: 'var(--g9)', books: [
+    { vol: '九上', idx: '第五冊', repo: 'math9a-lessons', sections: 8, units: [
+      ['相似形', '連比例、比例線段、縮放與相似、相似三角形的應用'],
+      ['圓的性質', '點、直線與圓的位置關係；圓心角、圓周角與弧'],
+      ['幾何與證明', '證明與推理；三角形的外心、內心與重心'] ] } ] },
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+const live = GRADES.flatMap(g => g.books).filter(b => !b.soon);
+document.getElementById('stats').innerHTML =
+  `<div><b>${live.length}</b>冊</div><div><b>${live.reduce((s, b) => s + b.sections, 0)}</b>節課</div><div><b>3</b>個年級</div>`;
+document.getElementById('grades').innerHTML = GRADES.map(g => `
+  <section class="grade" style="--c:${g.c}" aria-labelledby="g${g.n}">
+    <h2 id="g${g.n}">${g.name}<small>${g.books.filter(b => !b.soon).length} 冊</small></h2>
+    <div class="books">${g.books.map(b => b.soon ? `
+      <article class="book soon"><div class="top"><h3>國中數學 ${b.vol}</h3><span class="tag">${b.idx}</span></div>
+        <p class="meta">製作中</p></article>` : `
+      <article class="book"><div class="top"><h3>國中數學 ${b.vol}</h3><span class="tag">${b.idx}</span></div>
+        <p class="meta">${b.units.length} 個單元 · ${b.sections} 節</p>
+        <ul class="units">${b.units.map(([u, s]) => `<li><b>${esc(u)}</b><span>${esc(s)}</span></li>`).join('')}</ul>
+        <a class="go" href="${BASE}${b.repo}/">開啟${b.vol}課程 →</a></article>`).join('')}
+    </div>
+  </section>`).join('');
+</script>
+</body>
+</html>
