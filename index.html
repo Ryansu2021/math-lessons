@@ -2,138 +2,156 @@
 <html lang="zh-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>國中數學 · 有旁白的互動課程 · 總入口</title>
-<meta name="description" content="國中七、八、九年級數學：有旁白、動畫與隨堂練習的互動課程，依冊、依節選讀。">
+<meta name="description" content="國中七、八、九年級數學：有旁白、動畫與隨堂練習的互動課程，依冊選讀。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b27'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='48' fill='%23f0b45a'%3E∞%3C/text%3E%3C/svg%3E">
 <style>
+/* One screen, no scrolling: the page is a fixed design canvas (landscape 1600×900, portrait 900×1600)
+   scaled as a whole to fit the window. The layout is chosen by the window's shape. */
 :root {
-  --page: #e9e5d8; --board: #fbfaf5; --edge: #d8d2c0; --chalk: #1d1d1f; --dim: #6a6a6e; --faint: #a39b8a;
+  --page: #e9e5d8; --board: #fbfaf5; --edge: #d8d2c0; --chalk: #1d1d1f; --dim: #6a6a6e; --faint: #b3ab98;
   --g7: #6b46c1; --g8: #1f6fc5; --g9: #2f8a4a; --task: #d4840a;
   --book: "Iowan Old Style", "Palatino", "Songti TC", serif;
   --ui: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { background: var(--page); }
-body { margin: 0; font-family: var(--ui); color: var(--chalk); line-height: 1.6;
-  background: radial-gradient(1200px 600px at 20% -10%, #f6f3ea, transparent 70%), var(--page); min-height: 100vh; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 56px 28px 80px; }
-header { position: relative; margin-bottom: 40px; }
-.chalk { position: absolute; inset: -20px 0 auto; height: 200px; pointer-events: none; font-family: var(--book); font-style: italic; color: var(--faint); opacity: .55; }
-.chalk span { position: absolute; font-size: 20px; white-space: nowrap; }
-h1 { position: relative; margin: 0; font: 600 clamp(34px, 5vw, 54px)/1.15 var(--ui); letter-spacing: .02em; }
-.kicker { position: relative; margin: 6px 0 0; font-size: 20px; color: var(--task); font-weight: 600; }
-.lede { position: relative; margin: 14px 0 0; max-width: 640px; color: var(--dim); font-size: 17px; }
-.stats { position: relative; display: flex; gap: 28px; flex-wrap: wrap; margin-top: 22px; }
-.stats div { font-size: 14px; color: var(--dim); }
-.stats b { display: block; font: 600 30px/1.1 var(--book); color: var(--chalk); }
-.grade { margin-top: 44px; }
-.grade > h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; font-size: 26px; }
-.grade > h2 small { font-size: 15px; font-weight: 500; color: var(--dim); }
-.grade > h2::before { content: ""; width: 6px; height: 26px; border-radius: 3px; background: var(--c); align-self: center; }
-.books { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
-.book { position: relative; display: flex; flex-direction: column; background: var(--board); border: 1px solid var(--edge); border-radius: 16px;
-  padding: 22px 24px 18px; box-shadow: 0 1px 0 rgba(60, 50, 30, .04), 0 8px 24px -16px rgba(60, 50, 30, .25); }
-.book.soon { opacity: .55; }
-.book .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.book h3 { margin: 0; font-size: 22px; }
-.tag { font-size: 13px; font-weight: 600; color: #fff; background: var(--c); border-radius: 999px; padding: 2px 11px; white-space: nowrap; }
-.book.soon .tag { background: var(--faint); }
-.meta { margin: 4px 0 12px; font-size: 14px; color: var(--dim); }
-.units { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
-.units li { font-size: 14px; }
-.units li b { color: var(--c); font-weight: 600; }
-.units li span { display: block; color: var(--dim); font-size: 13px; line-height: 1.5; }
-.go { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; font-weight: 600; font-size: 16px;
-  color: #fff; background: var(--c); border-radius: 12px; padding: 11px 16px; transition: transform .15s, filter .15s; }
-.go:hover { transform: translateY(-1px); filter: brightness(1.08); }
-.go:focus-visible { outline: 3px solid var(--task); outline-offset: 3px; }
-.how { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-.how div { background: rgba(255, 255, 255, .5); border: 1px dashed var(--edge); border-radius: 14px; padding: 16px 18px; font-size: 14px; color: var(--dim); }
-.how b { display: block; color: var(--chalk); font-size: 15px; margin-bottom: 4px; }
-kbd { font: 600 12px var(--ui); background: #fff; border: 1px solid var(--edge); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; color: var(--chalk); }
-footer { margin-top: 48px; font-size: 13px; color: var(--faint); }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--page); }
+body { font-family: var(--ui); color: var(--chalk); -webkit-text-size-adjust: 100%;
+  background: radial-gradient(70vmax 50vmax at 15% 0%, #f7f4ec, transparent 70%), var(--page); }
+#stage { position: absolute; left: 50%; top: 50%; transform-origin: 0 0; display: grid; }
+.land #stage { width: 1600px; height: 900px; padding: 56px 64px 44px;
+  grid-template: "head" 170px "grid" 1fr "foot" 44px / 1fr; gap: 26px; }
+.port #stage { width: 900px; height: 1600px; padding: 60px 48px 44px;
+  grid-template: "head" 230px "grid" 1fr "foot" 88px / 1fr; gap: 24px; }
+
+header { grid-area: head; position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.port header { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 18px; }
+h1 { margin: 0; font: 700 64px/1.1 var(--ui); letter-spacing: .02em; }
+.kicker { margin: 10px 0 0; font-size: 26px; font-weight: 600; color: var(--task); }
+.lede { margin: 8px 0 0; font-size: 21px; color: var(--dim); }
+.stats { display: flex; gap: 34px; }
+.stats div { font-size: 18px; color: var(--dim); text-align: center; }
+.stats b { display: block; font: 600 52px/1 var(--book); color: var(--chalk); }
+.chalk { position: absolute; right: 360px; top: -18px; font: italic 24px var(--book); color: var(--faint); white-space: nowrap; pointer-events: none; }
+.chalk span { display: block; margin-bottom: 10px; }
+.port .chalk { right: 0; top: 0; text-align: right; }
+
+#grid { grid-area: grid; display: grid; gap: 22px; min-height: 0; }
+.land #grid { grid-template-columns: repeat(5, 1fr); grid-template-rows: 36px 1fr; column-gap: 22px; row-gap: 12px; }
+.port #grid { grid-template-columns: 1fr 1fr; grid-template-rows: 32px 1fr 32px 1fr 32px 1fr; column-gap: 22px; row-gap: 10px; }
+.grade { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 700; color: var(--c); }
+.grade::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--c); opacity: .35; }
+
+.book { position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden; text-decoration: none; color: inherit;
+  background: var(--board); border: 1.5px solid var(--edge); border-top: 8px solid var(--c); border-radius: 22px; padding: 26px 26px 22px;
+  box-shadow: 0 2px 0 rgba(60, 50, 30, .04), 0 18px 40px -26px rgba(60, 50, 30, .45); transition: transform .18s, box-shadow .18s; }
+.book:hover { transform: translateY(-4px); box-shadow: 0 2px 0 rgba(60, 50, 30, .04), 0 26px 50px -24px rgba(60, 50, 30, .5); }
+.book:focus-visible { outline: 5px solid var(--task); outline-offset: 4px; }
+.book .top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.book h2 { margin: 0; font: 700 46px/1 var(--ui); }
+.tag { font-size: 18px; font-weight: 700; color: #fff; background: var(--c); border-radius: 999px; padding: 3px 13px; white-space: nowrap; }
+.meta { margin: 10px 0 16px; font-size: 19px; color: var(--dim); }
+.units { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; flex: 1; min-height: 0; }
+.units li { display: flex; gap: 10px; align-items: baseline; font-size: 20px; line-height: 1.3; }
+.units li i { flex: none; font: 600 italic 17px var(--book); color: var(--c); width: 18px; }
+.go { margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; padding: 13px;
+  font-size: 21px; font-weight: 700; color: #fff; background: var(--c); }
+.port .book { padding: 22px 24px 18px; }
+.port .book h2 { font-size: 42px; }
+.port .units { gap: 6px; }
+.port .units li { font-size: 19px; }
+.help { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 24px; border: 2px dashed var(--edge); border-radius: 22px;
+  font-size: 19px; color: var(--dim); line-height: 1.45; background: rgba(255, 255, 255, .45); }
+.help b { color: var(--chalk); }
+
+footer { grid-area: foot; display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 17px; color: var(--dim); }
+.port footer { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; }
+kbd { font: 700 15px var(--ui); background: #fff; border: 1px solid var(--edge); border-bottom-width: 3px; border-radius: 6px; padding: 1px 7px; color: var(--chalk); }
+footer .credit { color: var(--faint); }
 footer a { color: var(--dim); }
-@media (max-width: 560px) { .wrap { padding: 36px 16px 60px; } .books { grid-template-columns: 1fr; } .chalk { display: none; } }
+@media (prefers-reduced-motion: reduce) { .book { transition: none; } .book:hover { transform: none; } }
 </style>
 </head>
-<body>
-<div class="wrap">
+<body class="land">
+<div id="stage">
   <header>
-    <div class="chalk" aria-hidden="true">
-      <span style="right:4%;top:6px">a² + b² = c²</span>
-      <span style="right:22%;top:70px">2x + y = 8</span>
-      <span style="right:6%;top:132px">−2 &lt; x ≤ 3</span>
+    <div>
+      <h1>國中數學 互動課程</h1>
+      <p class="kicker">有旁白 · 有動畫 · 有隨堂練習</p>
+      <p class="lede">選一冊開始，跟著旁白看式子與圖形一步一步變化，再在畫面上作答。</p>
     </div>
-    <h1>國中數學 互動課程</h1>
-    <p class="kicker">有旁白 · 有動畫 · 有隨堂練習</p>
-    <p class="lede">選一冊、選一節，跟著旁白看式子與圖形一步一步變化，再在畫面上作答。答對或按「顯示答案」後，會寫出完整解法。</p>
+    <div class="chalk" aria-hidden="true"><span>a² + b² = c²</span><span>2x + y = 8</span></div>
     <div class="stats" id="stats"></div>
   </header>
-
-  <main id="grades"></main>
-
-  <section class="how" aria-label="使用方式">
-    <div><b>建議裝置</b>電腦或平板橫放觀看；手機也能看，但字比較小。</div>
-    <div><b>播放控制</b><kbd>空白</kbd> 播放／暫停，<kbd>←</kbd> <kbd>→</kbd> 切換段落，<kbd>C</kbd> 開關字幕，<kbd>&lt;</kbd> <kbd>&gt;</kbd> 調整速度。</div>
-    <div><b>進度</b>每一冊會記住看到哪裡、哪些節已完成，存在這台裝置的瀏覽器裡。</div>
-  </section>
-
-  <footer>例題與旁白依 108 課綱自編，不含教科書內容。播放引擎：<a href="https://github.com/DozenTwelve/Papermorph">Papermorph</a>（MIT）。旁白：Microsoft Edge 語音。</footer>
+  <main id="grid"></main>
+  <footer>
+    <span><kbd>空白</kbd> 播放／暫停　<kbd>←</kbd><kbd>→</kbd> 換段落　<kbd>C</kbd> 字幕　<kbd>&lt;</kbd><kbd>&gt;</kbd> 速度　・　進度會記在這台裝置的瀏覽器</span>
+    <span class="credit">例題與旁白依 108 課綱自編 · 引擎 <a href="https://github.com/DozenTwelve/Papermorph">Papermorph</a>（MIT）</span>
+  </footer>
 </div>
 
 <script>
 'use strict';
-// One entry per volume. Add a volume (or move it out of "soon") when its book is published.
+// One entry per published volume, in order. Add a volume here when its book goes online.
 const BASE = 'https://ryansu2021.github.io/';
 const GRADES = [
-  { n: 7, name: '七年級', c: 'var(--g7)', books: [
-    { vol: '七上', idx: '第一冊', repo: 'math7a-lessons', sections: 11, units: [
-      ['整數的運算', '負數與數線、整數的加減、乘除與四則運算、指數記法與科學記號'],
-      ['因數分解與分數運算', '質因數分解、最大公因數與最小公倍數、分數的四則運算、指數律'],
-      ['一元一次方程式', '代數式的化簡、一元一次方程式、應用問題'] ] },
-    { vol: '七下', idx: '第二冊', repo: 'math7b-lessons', sections: 11, units: [
-      ['二元一次聯立方程式', '二元一次方程式、解聯立方程式、應用問題'],
-      ['直角坐標與圖形', '直角坐標平面、二元一次方程式的圖形'],
-      ['比與比例式', '比例式、正比與反比'],
-      ['一元一次不等式', '認識與解一元一次不等式'],
-      ['統計與幾何', '統計圖表與資料分析；垂直、線對稱與三視圖'] ] } ] },
-  { n: 8, name: '八年級', c: 'var(--g8)', books: [
-    { vol: '八上', idx: '第三冊', repo: 'math8a-lessons', sections: 12, units: [
-      ['乘法公式與多項式', '乘法公式、多項式的加減與乘除'],
-      ['平方根與畢氏定理', '平方根與近似值、根式的運算、畢氏定理'],
-      ['因式分解', '提公因式與乘法公式、十字交乘法'],
-      ['一元二次方程式', '因式分解法、配方法與公式解、應用問題'],
-      ['統計資料處理', '累積次數、相對次數與累積相對次數'] ] },
-    { vol: '八下', idx: '第四冊', repo: 'math8b-lessons', sections: 12, units: [
-      ['數列與級數', '等差數列、等差級數、等比數列'],
-      ['線型函數及其圖形', '函數與函數圖形'],
-      ['三角形的基本性質', '內角與外角、尺規作圖、全等性質、中垂線與角平分線、邊角關係'],
-      ['平行與四邊形', '平行、平行四邊形、特殊四邊形'] ] } ] },
-  { n: 9, name: '九年級', c: 'var(--g9)', books: [
-    { vol: '九上', idx: '第五冊', repo: 'math9a-lessons', sections: 8, units: [
-      ['相似形', '連比例、比例線段、縮放與相似、相似三角形的應用'],
-      ['圓的性質', '點、直線與圓的位置關係；圓心角、圓周角與弧'],
-      ['幾何與證明', '證明與推理；三角形的外心、內心與重心'] ] } ] },
+  { name: '七年級', c: 'var(--g7)', books: [
+    { vol: '七上', idx: '第一冊', repo: 'math7a-lessons', sections: 11,
+      units: ['整數的運算', '因數分解與分數運算', '一元一次方程式'] },
+    { vol: '七下', idx: '第二冊', repo: 'math7b-lessons', sections: 11,
+      units: ['二元一次聯立方程式', '直角坐標與圖形', '比與比例式', '一元一次不等式', '統計與幾何'] } ] },
+  { name: '八年級', c: 'var(--g8)', books: [
+    { vol: '八上', idx: '第三冊', repo: 'math8a-lessons', sections: 12,
+      units: ['乘法公式與多項式', '平方根與畢氏定理', '因式分解', '一元二次方程式', '統計資料處理'] },
+    { vol: '八下', idx: '第四冊', repo: 'math8b-lessons', sections: 12,
+      units: ['數列與級數', '線型函數及其圖形', '三角形的基本性質', '平行與四邊形'] } ] },
+  { name: '九年級', c: 'var(--g9)', books: [
+    { vol: '九上', idx: '第五冊', repo: 'math9a-lessons', sections: 8,
+      units: ['相似形', '圓的性質', '幾何與證明'] } ] },
 ];
 
-const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
-const live = GRADES.flatMap(g => g.books).filter(b => !b.soon);
+const books = GRADES.flatMap(g => g.books.map(b => ({ ...b, c: g.c, grade: g.name })));
 document.getElementById('stats').innerHTML =
-  `<div><b>${live.length}</b>冊</div><div><b>${live.reduce((s, b) => s + b.sections, 0)}</b>節課</div><div><b>3</b>個年級</div>`;
-document.getElementById('grades').innerHTML = GRADES.map(g => `
-  <section class="grade" style="--c:${g.c}" aria-labelledby="g${g.n}">
-    <h2 id="g${g.n}">${g.name}<small>${g.books.filter(b => !b.soon).length} 冊</small></h2>
-    <div class="books">${g.books.map(b => b.soon ? `
-      <article class="book soon"><div class="top"><h3>國中數學 ${b.vol}</h3><span class="tag">${b.idx}</span></div>
-        <p class="meta">製作中</p></article>` : `
-      <article class="book"><div class="top"><h3>國中數學 ${b.vol}</h3><span class="tag">${b.idx}</span></div>
-        <p class="meta">${b.units.length} 個單元 · ${b.sections} 節</p>
-        <ul class="units">${b.units.map(([u, s]) => `<li><b>${esc(u)}</b><span>${esc(s)}</span></li>`).join('')}</ul>
-        <a class="go" href="${BASE}${b.repo}/">開啟${b.vol}課程 →</a></article>`).join('')}
-    </div>
-  </section>`).join('');
+  `<div><b>${books.length}</b>冊</div><div><b>${books.reduce((s, b) => s + b.sections, 0)}</b>節課</div><div><b>${GRADES.length}</b>個年級</div>`;
+
+const card = b => `<a class="book" style="--c:${b.c}" href="${BASE}${b.repo}/" aria-label="國中數學${b.vol}，${b.sections} 節">
+  <div class="top"><h2>${b.vol}</h2><span class="tag">${b.idx}</span></div>
+  <p class="meta">${b.units.length} 個單元 · ${b.sections} 節</p>
+  <ul class="units">${b.units.map((u, i) => `<li><i>${i + 1}</i>${u}</li>`).join('')}</ul>
+  <span class="go">開始上課 →</span></a>`;
+const help = `<div class="help"><div><b>建議</b>　電腦或平板橫放觀看，畫面最清楚。</div>
+  <div><b>完整解法</b>　答對或按「顯示答案」後，會一行一行寫出解法。</div></div>`;
+
+// Landscape: grade labels above their cards, five cards in one row. Portrait: one grade per row, two cards a row.
+function build(port) {
+  const grid = document.getElementById('grid');
+  if (!port) {
+    let col = 1;
+    grid.innerHTML = GRADES.map(g => {
+      const span = g.books.length, html = `<div class="grade" style="--c:${g.c};grid-row:1;grid-column:${col} / span ${span}">${g.name}</div>` +
+        g.books.map((b, k) => card({ ...b, c: g.c }).replace('<a class="book"', `<a class="book" data-col="${col + k}"`)).join('');
+      col += span; return html;
+    }).join('');
+    grid.querySelectorAll('.book').forEach(a => { a.style.gridRow = 2; a.style.gridColumn = a.dataset.col; });
+  } else {
+    grid.innerHTML = GRADES.map((g, r) => `<div class="grade" style="--c:${g.c};grid-row:${2 * r + 1};grid-column:1 / span 2">${g.name}</div>` +
+      g.books.map(b => card({ ...b, c: g.c })).join('') + (g.books.length === 1 ? help : '')).join('');
+    let r = 0;
+    [...grid.children].forEach(el => { if (el.classList.contains('grade')) r = +el.style.gridRow.split(' ')[0] + 1; else el.style.gridRow = r; });
+  }
+}
+
+let mode = '';
+function fit() {
+  const vw = window.innerWidth, vh = window.innerHeight, port = vw / vh < .82, m = port ? 'port' : 'land';
+  if (m !== mode) { mode = m; document.body.className = m; build(port); }
+  const W = port ? 900 : 1600, H = port ? 1600 : 900, k = Math.min(vw / W, vh / H);
+  document.getElementById('stage').style.transform = `scale(${k}) translate(-50%, -50%)`;
+}
+addEventListener('resize', fit);
+fit();
 </script>
 </body>
 </html>
