@@ -71,6 +71,16 @@ footer { grid-area: foot; display: flex; align-items: center; justify-content: s
 kbd { font: 700 15px var(--ui); background: #fff; border: 1px solid var(--edge); border-bottom-width: 3px; border-radius: 6px; padding: 1px 7px; color: var(--chalk); }
 footer .credit { color: var(--faint); }
 footer a { color: var(--dim); }
+.book h2, .tag { white-space: nowrap; }
+/* landscape with six or more volumes: narrower cards */
+.land.many .book { padding: 22px 18px 18px; border-radius: 20px; }
+.land.many .book h2 { font-size: 40px; }
+.land.many .tag { font-size: 15px; padding: 3px 10px; }
+.land.many .meta { font-size: 17px; }
+.land.many .units { gap: 8px; }
+.land.many .units li { font-size: 17px; gap: 7px; }
+.land.many .units li i { width: 13px; font-size: 15px; }
+.land.many .go { font-size: 19px; padding: 12px; }
 @media (prefers-reduced-motion: reduce) { .book { transition: none; } .book:hover { transform: none; } }
 </style>
 </head>
@@ -109,7 +119,9 @@ const GRADES = [
       units: ['數列與級數', '線型函數及其圖形', '三角形的基本性質', '平行與四邊形'] } ] },
   { name: '九年級', c: 'var(--g9)', books: [
     { vol: '九上', idx: '第五冊', repo: 'math9a-lessons', sections: 8,
-      units: ['相似形', '圓的性質', '幾何與證明'] } ] },
+      units: ['相似形', '圓的性質', '幾何與證明'] },
+    { vol: '九下', idx: '第六冊', repo: 'math9b-lessons', sections: 6,
+      units: ['二次函數', '統計與機率', '立體圖形'] } ] },
 ];
 
 const books = GRADES.flatMap(g => g.books.map(b => ({ ...b, c: g.c, grade: g.name })));
@@ -127,6 +139,7 @@ const help = `<div class="help"><div><b>建議</b>　電腦或平板橫放觀看
 // Landscape: grade labels above their cards, five cards in one row. Portrait: one grade per row, two cards a row.
 function build(port) {
   const grid = document.getElementById('grid');
+  grid.style.gridTemplateColumns = port ? '' : `repeat(${books.length}, 1fr)`;
   if (!port) {
     let col = 1;
     grid.innerHTML = GRADES.map(g => {
@@ -146,7 +159,7 @@ function build(port) {
 let mode = '';
 function fit() {
   const vw = window.innerWidth, vh = window.innerHeight, port = vw / vh < .82, m = port ? 'port' : 'land';
-  if (m !== mode) { mode = m; document.body.className = m; build(port); }
+  if (m !== mode) { mode = m; document.body.className = m + (books.length > 5 ? ' many' : ''); build(port); }
   const W = port ? 900 : 1600, H = port ? 1600 : 900, k = Math.min(vw / W, vh / H);
   document.getElementById('stage').style.transform = `scale(${k}) translate(-50%, -50%)`;
 }

@@ -9,5 +9,6 @@
 | 八上 | https://ryansu2021.github.io/math8a-lessons/ |
 | 八下 | https://ryansu2021.github.io/math8b-lessons/ |
 | 九上 | https://ryansu2021.github.io/math9a-lessons/ |
+| 九下 | https://ryansu2021.github.io/math9b-lessons/ |
 
 新增一冊時，在 `index.html` 的 `GRADES` 加一筆。
